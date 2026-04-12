@@ -2,18 +2,22 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from '../../assets/logoExcalix.png';
+import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  
+  // Extraemos la lógica centralizada del hook
+  const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
     const handleScroll = () => {
       // 1. Activar el fondo borroso al bajar
       setScrolled(window.scrollY > 50);
 
-      // 2. Lógica directa por ID (Sin IntersectionObserver)
+      // 2. Lógica directa por ID
       const sections = ['proyectos', 'stack', 'proceso', 'contacto'];
       let currentActive = '';
 
@@ -21,8 +25,7 @@ const Navbar = () => {
         const element = document.getElementById(id);
         if (element) {
           const rect = element.getBoundingClientRect();
-          // LÓGICA INFALIBLE: Si el tope de la sección cruzó la mitad de la pantalla, 
-          // y el final de la sección todavía no se ha escondido arriba del todo.
+          // Lógica: Detecta si la sección está en el viewport
           if (rect.top <= window.innerHeight / 2 && rect.bottom >= 100) {
             currentActive = id;
           }
@@ -38,7 +41,7 @@ const Navbar = () => {
     };
     
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Chequeo inicial al cargar
+    handleScroll(); 
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -51,23 +54,6 @@ const Navbar = () => {
     { name: 'Proceso', href: '#proceso', id: 'proceso' },
     { name: 'Contacto', href: '#contacto', id: 'contacto' },
   ];
-
-  // Función infalible para hacer Scroll Suave al clickear
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    
-    if (targetElement) {
-      // Restamos 100px para que el Navbar fijo no tape el título de la sección
-      const offsetTop = targetElement.getBoundingClientRect().top + window.scrollY - 100;
-      
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-    }
-    setIsOpen(false); // Cierra menú móvil al clickear
-  };
 
   return (
     <>
@@ -121,7 +107,10 @@ const Navbar = () => {
                 <li key={link.name} className="relative flex flex-col items-center">
                   <a 
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.id); // Usando el Hook
+                    }}
                     className={`transition-colors duration-300 ${
                       activeSection === link.id ? 'text-excalix-white' : 'hover:text-excalix-white'
                     }`}
@@ -149,7 +138,10 @@ const Navbar = () => {
 
           <a 
             href="#contacto"
-            onClick={(e) => handleNavClick(e, 'contacto')}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('contacto'); // Usando el Hook
+            }}
             className="hidden md:flex items-center gap-2 text-excalix-white font-semibold hover:text-excalix-orange transition-colors duration-300 cursor-pointer"
           >
             Hablemos <span className="text-lg">&rarr;</span>
@@ -184,7 +176,11 @@ const Navbar = () => {
                 >
                   <a 
                     href={link.href} 
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.id); // Usando el Hook
+                      setIsOpen(false);
+                    }}
                     className={`${activeSection === link.id ? 'text-excalix-purple' : 'hover:text-excalix-purple'} transition-colors`}
                   >
                     {link.name}
@@ -194,7 +190,11 @@ const Navbar = () => {
               <motion.li whileHover={{ scale: 1.1 }}>
                 <a 
                   href="#contacto" 
-                  onClick={(e) => handleNavClick(e, 'contacto')} 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('contacto'); // Usando el Hook
+                    setIsOpen(false);
+                  }} 
                   className="text-excalix-orange mt-4 block"
                 >
                   Hablemos
