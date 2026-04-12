@@ -29,7 +29,7 @@ const Footer = () => {
           <div className="flex items-center gap-4">
             {/* GitHub */}
             <a 
-              href="https://github.com/tu-usuario" 
+              href="https://github.com/LuisZambranos" 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-12 h-12 rounded-full bg-excalix-white/5 border border-excalix-border flex items-center justify-center text-excalix-white hover:bg-excalix-purple hover:border-excalix-purple transition-all duration-300 group"
@@ -42,7 +42,7 @@ const Footer = () => {
 
             {/* LinkedIn */}
             <a 
-              href="https://linkedin.com/in/tu-usuario" 
+              href="https://www.linkedin.com/in/luis-zambranos" 
               target="_blank" 
               rel="noopener noreferrer"
               className="w-12 h-12 rounded-full bg-excalix-white/5 border border-excalix-border flex items-center justify-center text-excalix-white hover:bg-excalix-purple hover:border-excalix-purple transition-all duration-300 group"
