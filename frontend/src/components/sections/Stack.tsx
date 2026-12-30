@@ -3,65 +3,57 @@ import { motion } from 'framer-motion';
 const techStack = [
   { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
   { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-  {name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
   { name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
   { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
   { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
   { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
   { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
   { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" },
-  { name: "Gemini AI", icon: "https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/gemini-color.png" }, // Logo sutil de Google AI
+  { name: "Gemini AI", icon: "https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/gemini-color.png" },
   { name: "Claude AI", icon: "https://www.anthropic.com/favicon.ico" },
   { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
   { name: "Framer Motion", icon: "https://www.svgrepo.com/show/452207/framer.svg" },
-  { name: "Trello", icon: "https://tse3.mm.bing.net/th/id/OIP.Clo0iuLcLzRmGHT7Vkh1mwHaHa?pid=Api&P=0&h=180" },
-  { name: "Sanity.io", icon: "data:image/png;base64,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" },
+  { name: "Trello", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg" },
+  { name: "Sanity.io", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F03E2F'/%3E%3Cpath d='M32.4 16c-6.8 0-11.5 3.6-11.5 9.1 0 4.6 3.1 7.2 8.7 8.4l4.7 1c3.1.7 4.4 1.7 4.4 3.4 0 2.1-2.1 3.5-5.4 3.5-3.9 0-6.5-1.6-7.4-4.6l-6.1 2c1.6 5.6 6.4 8.7 13.6 8.7 7.4 0 12.1-3.8 12.1-9.6 0-4.9-3.1-7.5-9.1-8.8l-4.5-1c-2.9-.6-4.2-1.5-4.2-3.2 0-1.9 1.9-3.2 4.8-3.2 3.2 0 5.3 1.4 6.2 3.9l5.9-2.1C43 18.8 38.7 16 32.4 16z' fill='%23fff'/%3E%3C/svg%3E" },
 ];
 
 const Stack = () => {
   return (
-    <section className="relative max-w-7xl mx-auto px-6 py-24 z-10" id="stack">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+    <section className="relative max-w-6xl mx-auto px-6 py-16 z-10" id="stack">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-center mb-16"
+        className="text-center mb-8"
       >
-        <h2 className="font-['Space_Grotesk'] text-excalix-white text-3xl md:text-5xl font-bold mb-4">
-          Tecnologías de <span className="text-excalix-purple">Vanguardia</span>
+        <span className="text-excalix-muted font-mono text-[11px] tracking-widest uppercase mb-2 block">
+          — Respaldo técnico
+        </span>
+        <h2 className="font-['Space_Grotesk'] text-excalix-white text-2xl sm:text-3xl font-bold">
+          Tecnologías que <span className="text-excalix-purple">usamos</span>
         </h2>
-        <p className="text-excalix-muted max-w-xl mx-auto">
-          Dominio técnico en las herramientas que definen el presente y el futuro del desarrollo de software.
-        </p>
       </motion.div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
         {techStack.map((tech, index) => (
           <motion.div
             key={tech.name}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-            whileHover={{ scale: 1.05 }}
-            className="relative group p-px rounded-2xl overflow-hidden transition-all duration-300"
+            transition={{ delay: index * 0.02 }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-excalix-dark/80 border border-white/10 hover:border-excalix-purple/50 transition-colors"
           >
-            {/* Fondo de degradado que aparece solo en hover */}
-            <div className="absolute inset-0 bg-linear-to-br from-excalix-purple via-excalix-fuchsia to-excalix-orange opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-gradient-slow"></div>
-            
-            {/* Contenido de la tarjeta */}
-            <div className="relative flex flex-col items-center justify-center p-6 rounded-[15px] bg-excalix-dark/90 backdrop-blur-sm border border-excalix-border h-full transition-colors group-hover:bg-excalix-dark/40">
-              <div className="w-12 h-12 mb-4 flex items-center justify-center">
-                <img 
-                  src={tech.icon} 
-                  alt={tech.name} 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <span className="text-excalix-muted group-hover:text-excalix-white text-sm font-bold tracking-tight transition-colors text-center">
-                {tech.name}
-              </span>
-            </div>
+            <img
+              src={tech.icon}
+              alt={tech.name}
+              loading="lazy"
+              className="w-4 h-4 object-contain shrink-0"
+            />
+            <span className="text-excalix-muted hover:text-excalix-white text-xs font-semibold tracking-tight transition-colors">
+              {tech.name}
+            </span>
           </motion.div>
         ))}
       </div>

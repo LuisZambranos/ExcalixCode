@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Logo from '../../assets/logoExcalix.png';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
+import { useContent } from '../../context/ContentContext';
+import { trackEvent } from '../../utils/analytics';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +13,7 @@ const Navbar = () => {
   
   // Extraemos la lógica centralizada del hook
   const { scrollToSection } = useSmoothScroll();
+  const { getWhatsAppUrl } = useContent();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,7 +21,7 @@ const Navbar = () => {
       setScrolled(window.scrollY > 50);
 
       // 2. Lógica directa por ID
-      const sections = ['proyectos', 'stack', 'proceso', 'contacto'];
+      const sections = ['beneficios', 'proyectos', 'precios', 'proceso', 'preguntas'];
       let currentActive = '';
 
       sections.forEach((id) => {
@@ -49,10 +52,11 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
+    { name: 'Beneficios', href: '#beneficios', id: 'beneficios' },
     { name: 'Proyectos', href: '#proyectos', id: 'proyectos' },
-    { name: 'Stack', href: '#stack', id: 'stack' },
+    { name: 'Precios', href: '#precios', id: 'precios' },
     { name: 'Proceso', href: '#proceso', id: 'proceso' },
-    { name: 'Contacto', href: '#contacto', id: 'contacto' },
+    { name: 'Preguntas', href: '#preguntas', id: 'preguntas' },
   ];
 
   return (
@@ -137,14 +141,14 @@ const Navbar = () => {
           </div>
 
           <a 
-            href="#contacto"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('contacto'); // Usando el Hook
-            }}
-            className="hidden md:flex items-center gap-2 text-excalix-white font-semibold hover:text-excalix-orange transition-colors duration-300 cursor-pointer"
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'navbar_desktop' })}
+            className="hidden md:flex items-center gap-2 bg-excalix-white text-excalix-bg text-sm font-bold px-5 py-2.5 rounded-full hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(138,43,226,0.35)] hover:shadow-[0_0_25px_rgba(255,107,0,0.45)] cursor-pointer"
           >
-            Hablemos <span className="text-lg">&rarr;</span>
+            Cotizar
+            <span className="w-2 h-2 rounded-full bg-excalix-success animate-pulse" />
           </a>
 
           <button 
@@ -187,17 +191,19 @@ const Navbar = () => {
                   </a>
                 </motion.li>
               ))}
-              <motion.li whileHover={{ scale: 1.1 }}>
+              <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <a 
-                  href="#contacto" 
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('contacto'); // Usando el Hook
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    trackEvent('whatsapp_click', { location: 'navbar_mobile' });
                     setIsOpen(false);
-                  }} 
-                  className="text-excalix-orange mt-4 block"
+                  }}
+                  className="inline-flex items-center gap-2 bg-excalix-white text-excalix-bg font-bold text-lg px-7 py-3.5 rounded-full mt-4 shadow-[0_0_25px_rgba(255,107,0,0.35)]"
                 >
-                  Hablemos
+                  Pedir borrador gratis
+                  <span className="w-2.5 h-2.5 rounded-full bg-excalix-success" />
                 </a>
               </motion.li>
             </ul>

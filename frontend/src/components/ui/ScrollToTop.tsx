@@ -39,7 +39,7 @@ const ScrollToTop = () => {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-60 w-12 h-12 flex items-center justify-center rounded-full bg-excalix-dark/80 backdrop-blur-md border border-excalix-purple text-excalix-white hover:bg-excalix-purple hover:text-excalix-white shadow-[0_0_15px_rgba(138,43,226,0.3)] hover:shadow-[0_0_20px_var(--color-excalix-purple)] transition-all duration-300 group"
+          className="fixed bottom-24 right-7 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-excalix-dark/80 backdrop-blur-md border border-excalix-purple text-excalix-white hover:bg-excalix-purple hover:text-excalix-white shadow-[0_0_15px_rgba(138,43,226,0.3)] hover:shadow-[0_0_20px_var(--color-excalix-purple)] transition-all duration-300 group cursor-pointer"
           aria-label="Volver arriba"
         >
           <ArrowUp size={24} className="group-hover:-translate-y-1 transition-transform duration-300" />

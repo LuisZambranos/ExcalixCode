@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useContent } from '../../context/ContentContext';
+import { trackEvent } from '../../utils/analytics';
 
 const Contact = () => {
-  // Mensaje predeterminado codificado para la URL
-  const message = encodeURIComponent("Hola Luis, vengo de tu web Excalix Code y me gustaría consultar por un proyecto.");
-  const whatsappNumber = "958913461"; // Tu número
-
+  const { siteConfig, getWhatsAppUrl } = useContent();
   return (
     <section className="relative max-w-7xl mx-auto px-6 py-32 z-10" id="contacto">
       
@@ -16,7 +15,7 @@ const Contact = () => {
           whileInView={{ opacity: 1 }}
           className="text-excalix-success font-mono text-sm tracking-widest mb-4 block uppercase"
         >
-          — 07 / CONTACTO
+          — CONTACTO
         </motion.span>
         
         <motion.h2 
@@ -43,14 +42,15 @@ const Contact = () => {
         transition={{ delay: 0.2 }}
         className="text-excalix-muted text-lg md:text-xl max-w-2xl mb-12 leading-relaxed"
       >
-        Cuéntame tu idea y te respondo en menos de 24 horas. Sin burocracia, sin plantillas — ingeniería directa al grano para escalar tu negocio.
+        Cuéntame tu idea y recibe un borrador visual gratis en menos de 24 horas. Sin burocracia, sin plantillas — ingeniería directa al grano para escalar tu negocio.
       </motion.p>
 
       {/* Tarjeta de WhatsApp Estilo Premium */}
       <motion.a
-        href={`https://wa.me/${whatsappNumber}?text=${message}`}
+        href={getWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('whatsapp_click', { location: 'contact_card' })}
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.02 }}
@@ -79,7 +79,7 @@ const Contact = () => {
                 WhatsApp
               </h4>
               <p className="text-excalix-success font-medium text-sm">
-                Respuesta inmediata • +56 958 913 461
+                {siteConfig.responseTime} • {siteConfig.whatsappDisplay}
               </p>
             </div>
           </div>
@@ -94,7 +94,7 @@ const Contact = () => {
         transition={{ delay: 0.4 }}
         className="mt-12 text-excalix-muted text-sm max-w-xl"
       >
-        Nuestro asistente responde al instante. Si tu consulta necesita atención personalizada, Luis se contacta directamente.
+        {siteConfig.location} • Proyectos para {siteConfig.coverage}. {siteConfig.heroHook} — si tu consulta necesita atención personalizada, Luis te responde directamente.
       </motion.p>
 
     </section>

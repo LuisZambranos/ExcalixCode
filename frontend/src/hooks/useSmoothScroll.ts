@@ -1,6 +1,6 @@
 export const useSmoothScroll = () => {
-  // Subimos el offset a 160 para que el título quede bien arriba
-  const scrollToSection = (targetId: string, offset: number = 1) => {
+  // Offset de 96px para que el navbar fijo no tape el encabezado de cada sección
+  const scrollToSection = (targetId: string, offset: number = 96) => {
     const element = document.getElementById(targetId);
     
     if (element) {

@@ -1,34 +1,72 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import ParticlesBackground from './components/ui/ParticlesBackground';
 import Navbar from './components/layout/Navbar';
 import Hero from './components/sections/Hero';
-import Projects from './components/sections/Projects'; // <-- Importamos la nueva sección
-import Stack from './components/sections/Stack'; // <-- Importamos la nueva sección
-import Process from './components/sections/Process'; // <-- Importamos la nueva sección
-import Contact from './components/sections/Contact'; // <-- Importamos la nueva sección
-import Footer from './components/layout/Footer'; // <-- Importamos el Footer
+import Benefits from './components/sections/Benefits';
+import Comparison from './components/sections/Comparison';
+import Projects from './components/sections/Projects';
+import Pricing from './components/sections/Pricing';
+import Testimonials from './components/sections/Testimonials';
+import Process from './components/sections/Process';
+import FAQ from './components/sections/FAQ';
+import Stack from './components/sections/Stack';
+import Contact from './components/sections/Contact';
+import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ui/ScrollToTop';
+import FloatingWhatsApp from './components/ui/FloatingWhatsApp';
+import { ContentProvider } from './context/ContentContext';
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 function App() {
-  
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '') === '/admin';
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []); 
+    if (!isAdminRoute) {
+      window.scrollTo(0, 0);
+    }
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return (
+      <ContentProvider>
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-excalix-bg text-excalix-muted flex items-center justify-center text-sm">
+              Cargando panel...
+            </div>
+          }
+        >
+          <AdminPage />
+        </Suspense>
+      </ContentProvider>
+    );
+  }
 
   return (
-    <div className="relative min-h-screen">
-      <ParticlesBackground />
-      <Navbar />
-      <main>
-        <Hero />
-        <Projects /> 
-        <Stack />
-        <Process />
-        <Contact />
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </div>
+    <ContentProvider>
+      <div className="relative min-h-screen">
+        <ParticlesBackground />
+        <Navbar />
+        <main>
+          <Hero />
+          <Benefits />
+          <Comparison />
+          <Projects />
+          <Pricing />
+          <Testimonials />
+          <Process />
+          <FAQ />
+          <Stack />
+          <Contact />
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+        <ScrollToTop />
+      </div>
+    </ContentProvider>
   );
 }
 
